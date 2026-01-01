@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:hotel="http://hotel.com/soap"
+           targetNamespace="http://hotel.com/soap"
+           elementFormDefault="qualified">
+
+    <!-- Types de base -->
+    <xs:complexType name="ClientType">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long" minOccurs="0"/>
+            <xs:element name="nom" type="xs:string"/>
+            <xs:element name="prenom" type="xs:string"/>
+            <xs:element name="email" type="xs:string"/>
+            <xs:element name="telephone" type="xs:string"/>
+            <xs:element name="dateCreation" type="xs:dateTime" minOccurs="0"/>
+            <xs:element name="dateModification" type="xs:dateTime" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ChambreType">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long" minOccurs="0"/>
+            <xs:element name="type" type="xs:string"/>
+            <xs:element name="prix" type="xs:decimal"/>
+            <xs:element name="disponible" type="xs:boolean"/>
+            <xs:element name="capacite" type="xs:int"/>
+            <xs:element name="description" type="xs:string" minOccurs="0"/>
+            <xs:element name="numero" type="xs:string"/>
+            <xs:element name="etage" type="xs:int" minOccurs="0"/>
+            <xs:element name="dateCreation" type="xs:dateTime" minOccurs="0"/>
+            <xs:element name="dateModification" type="xs:dateTime" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ReservationType">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long" minOccurs="0"/>
+            <xs:element name="client" type="hotel:ClientType"/>
+            <xs:element name="chambre" type="hotel:ChambreType"/>
+            <xs:element name="dateDebut" type="xs:date"/>
+            <xs:element name="dateFin" type="xs:date"/>
+            <xs:element name="preferences" type="xs:string" minOccurs="0"/>
+            <xs:element name="statut" type="xs:string"/>
+            <xs:element name="prixTotal" type="xs:decimal" minOccurs="0"/>
+            <xs:element name="nombrePersonnes" type="xs:int"/>
+            <xs:element name="dateCreation" type="xs:dateTime" minOccurs="0"/>
+            <xs:element name="dateModification" type="xs:dateTime" minOccurs="0"/>
+            <xs:element name="dateAnnulation" type="xs:dateTime" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Types de réponse -->
+    <xs:complexType name="ResponseType">
+        <xs:sequence>
+            <xs:element name="code" type="xs:int"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="timestamp" type="xs:dateTime"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ClientResponseType">
+        <xs:sequence>
+            <xs:element name="client" type="hotel:ClientType" minOccurs="0"/>
+            <xs:element name="response" type="hotel:ResponseType"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ClientsResponseType">
+        <xs:sequence>
+            <xs:element name="clients" type="hotel:ClientType" maxOccurs="unbounded"/>
+            <xs:element name="response" type="hotel:ResponseType"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ChambreResponseType">
+        <xs:sequence>
+            <xs:element name="chambre" type="hotel:ChambreType" minOccurs="0"/>
+            <xs:element name="response" type="hotel:ResponseType"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ChambresResponseType">
+        <xs:sequence>
+            <xs:element name="chambres" type="hotel:ChambreType" maxOccurs="unbounded"/>
+            <xs:element name="response" type="hotel:ResponseType"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ReservationResponseType">
+        <xs:sequence>
+            <xs:element name="reservation" type="hotel:ReservationType" minOccurs="0"/>
+            <xs:element name="response" type="hotel:ResponseType"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ReservationsResponseType">
+        <xs:sequence>
+            <xs:element name="reservations" type="hotel:ReservationType" maxOccurs="unbounded"/>
+            <xs:element name="response" type="hotel:ResponseType"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Opérations sur les Clients -->
+    <xs:element name="CreerClientRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="client" type="hotel:ClientType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="CreerClientResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="clientResponse" type="hotel:ClientResponseType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ConsulterClientRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ConsulterClientResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="clientResponse" type="hotel:ClientResponseType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ListerClientsRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="page" type="xs:int" minOccurs="0"/>
+                <xs:element name="size" type="xs:int" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ListerClientsResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="clientsResponse" type="hotel:ClientsResponseType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Opérations sur les Chambres -->
+    <xs:element name="CreerChambreRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="chambre" type="hotel:ChambreType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="CreerChambreResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="chambreResponse" type="hotel:ChambreResponseType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ConsulterChambreRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ConsulterChambreResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="chambreResponse" type="hotel:ChambreResponseType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ListerChambresDisponiblesRequest">
+        <xs:complexType>
+            <xs:sequence/>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ListerChambresDisponiblesResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="chambresResponse" type="hotel:ChambresResponseType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Opérations sur les Réservations -->
+    <xs:element name="CreerReservationRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="reservation" type="hotel:ReservationType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="CreerReservationResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="reservationResponse" type="hotel:ReservationResponseType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ConsulterReservationRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ConsulterReservationResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="reservationResponse" type="hotel:ReservationResponseType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ModifierReservationRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:long"/>
+                <xs:element name="reservation" type="hotel:ReservationType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ModifierReservationResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="reservationResponse" type="hotel:ReservationResponseType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="SupprimerReservationRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="SupprimerReservationResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="response" type="hotel:ResponseType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ListerReservationsClientRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="clientId" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ListerReservationsClientResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="reservationsResponse" type="hotel:ReservationsResponseType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

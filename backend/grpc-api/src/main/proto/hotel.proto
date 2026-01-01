@@ -1,0 +1,262 @@
+syntax = "proto3";
+
+package com.hotel.grpc;
+option java_package = "com.hotel.grpc.generated";
+option java_multiple_files = true;
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+
+// Service pour la gestion des clients
+service ClientService {
+  rpc CreerClient(CreerClientRequest) returns (ClientResponse);
+  rpc ConsulterClient(ConsulterClientRequest) returns (ClientResponse);
+  rpc ListerClients(ListerClientsRequest) returns (ListerClientsResponse);
+  rpc ModifierClient(ModifierClientRequest) returns (ClientResponse);
+  rpc SupprimerClient(SupprimerClientRequest) returns (SupprimerResponse);
+  rpc RechercherClients(RechercherClientsRequest) returns (ListerClientsResponse);
+}
+
+// Service pour la gestion des chambres
+service ChambreService {
+  rpc CreerChambre(CreerChambreRequest) returns (ChambreResponse);
+  rpc ConsulterChambre(ConsulterChambreRequest) returns (ChambreResponse);
+  rpc ListerChambres(ListerChambresRequest) returns (ListerChambresResponse);
+  rpc ListerChambresDisponibles(google.protobuf.Empty) returns (ListerChambresResponse);
+  rpc ModifierChambre(ModifierChambreRequest) returns (ChambreResponse);
+  rpc ModifierDisponibiliteChambre(ModifierDisponibiliteRequest) returns (ChambreResponse);
+  rpc SupprimerChambre(SupprimerChambreRequest) returns (SupprimerResponse);
+  rpc ListerChambresParType(ListerChambresParTypeRequest) returns (ListerChambresResponse);
+  rpc ListerChambresParPrixMax(ListerChambresParPrixMaxRequest) returns (ListerChambresResponse);
+}
+
+// Service pour la gestion des réservations
+service ReservationService {
+  rpc CreerReservation(CreerReservationRequest) returns (ReservationResponse);
+  rpc ConsulterReservation(ConsulterReservationRequest) returns (ReservationResponse);
+  rpc ListerReservations(ListerReservationsRequest) returns (ListerReservationsResponse);
+  rpc ListerReservationsParClient(ListerReservationsParClientRequest) returns (ListerReservationsResponse);
+  rpc ListerReservationsParChambre(ListerReservationsParChambreRequest) returns (ListerReservationsResponse);
+  rpc ListerReservationsActives(ListerReservationsActivesRequest) returns (ListerReservationsResponse);
+  rpc ModifierReservation(ModifierReservationRequest) returns (ReservationResponse);
+  rpc SupprimerReservation(SupprimerReservationRequest) returns (SupprimerResponse);
+  rpc AnnulerReservation(AnnulerReservationRequest) returns (ReservationResponse);
+}
+
+// Messages pour les clients
+message ClientMessage {
+  int64 id = 1;
+  string nom = 2;
+  string prenom = 3;
+  string email = 4;
+  string telephone = 5;
+  google.protobuf.Timestamp date_creation = 6;
+  google.protobuf.Timestamp date_modification = 7;
+}
+
+message CreerClientRequest {
+  string nom = 1;
+  string prenom = 2;
+  string email = 3;
+  string telephone = 4;
+}
+
+message ConsulterClientRequest {
+  int64 id = 1;
+}
+
+message ModifierClientRequest {
+  int64 id = 1;
+  string nom = 2;
+  string prenom = 3;
+  string email = 4;
+  string telephone = 5;
+}
+
+message SupprimerClientRequest {
+  int64 id = 1;
+}
+
+message RechercherClientsRequest {
+  string nom = 1;
+  string prenom = 2;
+}
+
+message ListerClientsRequest {
+  int32 page = 1;
+  int32 size = 2;
+}
+
+message ClientResponse {
+  ClientMessage client = 1;
+  ResponseStatus response = 2;
+}
+
+message ListerClientsResponse {
+  repeated ClientMessage clients = 1;
+  ResponseStatus response = 2;
+}
+
+// Messages pour les chambres
+message ChambreMessage {
+  int64 id = 1;
+  string type = 2;
+  double prix = 3;
+  bool disponible = 4;
+  int32 capacite = 5;
+  string description = 6;
+  string numero = 7;
+  int32 etage = 8;
+  google.protobuf.Timestamp date_creation = 9;
+  google.protobuf.Timestamp date_modification = 10;
+}
+
+message CreerChambreRequest {
+  string type = 1;
+  double prix = 2;
+  bool disponible = 3;
+  int32 capacite = 4;
+  string description = 5;
+  string numero = 6;
+  int32 etage = 7;
+}
+
+message ConsulterChambreRequest {
+  int64 id = 1;
+}
+
+message ModifierChambreRequest {
+  int64 id = 1;
+  string type = 2;
+  double prix = 3;
+  bool disponible = 4;
+  int32 capacite = 5;
+  string description = 6;
+  string numero = 7;
+  int32 etage = 8;
+}
+
+message ModifierDisponibiliteRequest {
+  int64 id = 1;
+  bool disponible = 2;
+}
+
+message SupprimerChambreRequest {
+  int64 id = 1;
+}
+
+message ListerChambresRequest {
+  int32 page = 1;
+  int32 size = 2;
+}
+
+message ListerChambresParTypeRequest {
+  string type = 1;
+}
+
+message ListerChambresParPrixMaxRequest {
+  double prix_max = 1;
+}
+
+message ChambreResponse {
+  ChambreMessage chambre = 1;
+  ResponseStatus response = 2;
+}
+
+message ListerChambresResponse {
+  repeated ChambreMessage chambres = 1;
+  ResponseStatus response = 2;
+}
+
+// Messages pour les réservations
+enum StatutReservation {
+  STATUT_INCONNU = 0;
+  CONFIRMEE = 1;
+  EN_COURS = 2;
+  TERMINEE = 3;
+  ANNULEE = 4;
+}
+
+message ReservationMessage {
+  int64 id = 1;
+  ClientMessage client = 2;
+  ChambreMessage chambre = 3;
+  google.protobuf.Timestamp date_debut = 4;
+  google.protobuf.Timestamp date_fin = 5;
+  string preferences = 6;
+  StatutReservation statut = 7;
+  double prix_total = 8;
+  int32 nombre_personnes = 9;
+  google.protobuf.Timestamp date_creation = 10;
+  google.protobuf.Timestamp date_modification = 11;
+  google.protobuf.Timestamp date_annulation = 12;
+}
+
+message CreerReservationRequest {
+  int64 client_id = 1;
+  int64 chambre_id = 2;
+  google.protobuf.Timestamp date_debut = 3;
+  google.protobuf.Timestamp date_fin = 4;
+  string preferences = 5;
+  int32 nombre_personnes = 6;
+}
+
+message ConsulterReservationRequest {
+  int64 id = 1;
+}
+
+message ModifierReservationRequest {
+  int64 id = 1;
+  int64 client_id = 2;
+  int64 chambre_id = 3;
+  google.protobuf.Timestamp date_debut = 4;
+  google.protobuf.Timestamp date_fin = 5;
+  string preferences = 6;
+  int32 nombre_personnes = 7;
+}
+
+message SupprimerReservationRequest {
+  int64 id = 1;
+}
+
+message AnnulerReservationRequest {
+  int64 id = 1;
+}
+
+message ListerReservationsRequest {
+  int32 page = 1;
+  int32 size = 2;
+}
+
+message ListerReservationsParClientRequest {
+  int64 client_id = 1;
+}
+
+message ListerReservationsParChambreRequest {
+  int64 chambre_id = 1;
+}
+
+message ListerReservationsActivesRequest {
+  google.protobuf.Timestamp date = 1;
+}
+
+message ReservationResponse {
+  ReservationMessage reservation = 1;
+  ResponseStatus response = 2;
+}
+
+message ListerReservationsResponse {
+  repeated ReservationMessage reservations = 1;
+  ResponseStatus response = 2;
+}
+
+// Message de réponse commun
+message ResponseStatus {
+  int32 code = 1;
+  string message = 2;
+  google.protobuf.Timestamp timestamp = 3;
+}
+
+message SupprimerResponse {
+  ResponseStatus response = 1;
+}
